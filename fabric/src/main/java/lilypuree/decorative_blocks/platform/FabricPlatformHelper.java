@@ -39,19 +39,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public LiquidBlock createThatchFluidBlock(Supplier<ThatchFluid.Source> fluid, BlockBehaviour.Properties properties) {
+    public LiquidBlock createThatchFluidBlock(Supplier<? extends ThatchFluid> fluid, BlockBehaviour.Properties properties) {
         return new FabricThatchFluidBlock(fluid.get(), properties);
     }
-
-//    @Override
-//    public ThatchFluid.Flowing createThatchFlowingFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-//        return new ThatchFluid.Flowing(referenceHolder);
-//    }
-//
-//    @Override
-//    public ThatchFluid.Source createThatchStillFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-//        return new ThatchFluid.Source(referenceHolder);
-//    }
 
     @Override
     public CreativeModeTab.Builder createModTab() {

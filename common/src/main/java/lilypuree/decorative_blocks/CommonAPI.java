@@ -1,9 +1,9 @@
 package lilypuree.decorative_blocks;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.serialization.Codec;
 import lilypuree.decorative_blocks.fluid.ThatchFluid;
 import lilypuree.decorative_blocks.platform.Services;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.block.Block;
@@ -21,7 +21,7 @@ public class CommonAPI {
     // Game rules are a regular registry since 1.21.11, so the rule goes through the normal registration path.
     // Command: /gamerule decorative_blocks:disable_thatch true
     public static final Supplier<GameRule<Boolean>> RULE_DISABLE_THATCH = Services.PLATFORM.register(BuiltInRegistries.GAME_RULE, "disable_thatch",
-            () -> new GameRule<>(GameRuleCategory.MISC, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean,
+            () -> new GameRule<>(GameRuleCategory.MISC, GameRuleType.BOOL, BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean,
                     Codec.BOOL, value -> value ? 1 : 0, false, FeatureFlagSet.of()));
 
     public static Map<Block, Block> bonfireMap = new HashMap<>();

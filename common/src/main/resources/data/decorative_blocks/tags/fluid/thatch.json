@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "decorative_blocks:thatch",
-    "decorative_blocks:flowing_thatch"
+    "decorative_blocks:thatch"
   ]
 }

@@ -3,10 +3,8 @@ package lilypuree.decorative_blocks.fluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -14,32 +12,30 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 import java.util.function.Supplier;
 
-public abstract class ThatchFluid extends FlowingFluid {
-    protected FluidReferenceHolder referenceHolder;
+/**
+ * Since 26.4 one fluid covers both the source and the flowing states ({@link FlowingFluid#SOURCE}),
+ * so there are no separate Source/Flowing subclasses anymore.
+ */
+public class ThatchFluid extends FlowingFluid {
+    protected final FluidReferenceHolder referenceHolder;
 
-    public ThatchFluid(FluidReferenceHolder referenceHolder) {
+    public ThatchFluid(FluidReferenceHolder referenceHolder, Fluid.Properties properties) {
+        super(properties);
         this.referenceHolder = referenceHolder;
     }
 
-    @Override
-    public Fluid getFlowing() {
-        return referenceHolder.flowing().get();
-    }
-
-    @Override
-    public Fluid getSource() {
-        return referenceHolder.source().get();
-    }
-
-    public Item getBucket() {
-        return Items.BUCKET;
+    public static Fluid.Properties defaultProperties() {
+        return Fluid.Properties.of()
+                .explosionResistance(100.0F)
+                .randomTicking()
+                // keep the fall distance: thatch is loose hay, not water
+                .fallDistanceMultiplier(1.0F);
     }
 
     public FluidReferenceHolder getReferenceHolder() {
@@ -47,7 +43,6 @@ public abstract class ThatchFluid extends FlowingFluid {
     }
 
     @Override
-
     protected void beforeDestroyingBlock(LevelAccessor worldIn, BlockPos pos, BlockState state) {
         BlockEntity tileentity = state.hasBlockEntity() ? worldIn.getBlockEntity(pos) : null;
         Block.dropResources(state, worldIn, pos, tileentity);
@@ -63,22 +58,13 @@ public abstract class ThatchFluid extends FlowingFluid {
         return referenceHolder.liquidBlock.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 
-    public boolean isSame(Fluid fluidIn) {
-        return fluidIn == getFlowing() || fluidIn == getSource();
-    }
-
-    @Override
-    public boolean isSource(FluidState fluidState) {
-        return false;
-    }
-
     @Override
     public int getDropOff(LevelReader worldIn) {
         return 4;
     }
 
     @Override
-    public boolean canBeReplacedWith(FluidState p_215665_1_, BlockGetter p_215665_2_, BlockPos p_215665_3_, Fluid p_215665_4_, Direction p_215665_5_) {
+    public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
         return false;
     }
 
@@ -88,7 +74,7 @@ public abstract class ThatchFluid extends FlowingFluid {
     }
 
     @Override
-    protected boolean canConvertToSource(net.minecraft.server.level.ServerLevel level) {
+    protected boolean canConvertToSource(ServerLevel level) {
         return false;
     }
 
@@ -96,7 +82,6 @@ public abstract class ThatchFluid extends FlowingFluid {
     protected void spreadTo(LevelAccessor worldIn, BlockPos pos, BlockState blockStateIn, Direction direction, FluidState fluidStateIn) {
         if (direction == Direction.DOWN) {
             boolean shouldFlowInto = false;
-
 
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos supportPos = pos.relative(dir);
@@ -106,10 +91,6 @@ public abstract class ThatchFluid extends FlowingFluid {
                     shouldFlowInto = true;
                 }
             }
-//            IFluidState fluidState = worldIn.getFluidState(pos.up());
-//            if (fluidState.get(FALLING)) {
-//                return;
-//            }
             if (!shouldFlowInto) {
                 return;
             }
@@ -125,66 +106,10 @@ public abstract class ThatchFluid extends FlowingFluid {
         }
     }
 
-    @Override
-    protected boolean isRandomlyTicking() {
-        return true;
-    }
-
-    @Override
-    protected float getExplosionResistance() {
-        return 100.0F;
-    }
-
-    public static class Flowing extends ThatchFluid {
-        public Flowing(FluidReferenceHolder referenceHolder) {
-            super(referenceHolder);
-        }
-
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState fluidState) {
-            return fluidState.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return false;
-        }
-    }
-
-    public static class Source extends ThatchFluid {
-
-        public Source(FluidReferenceHolder referenceHolder) {
-            super(referenceHolder);
-        }
-
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-        }
-
-        @Override
-        public int getAmount(FluidState p_207192_1_) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return true;
-        }
-    }
-
-
     public record FluidReferenceHolder(Supplier<Block> sourceBlock, Supplier<LiquidBlock> liquidBlock,
-                                       Supplier<FlowingFluid> flowing, Supplier<FlowingFluid> source,
+                                       Supplier<? extends ThatchFluid> fluid,
                                        Identifier thatchStillTexture,
                                        Identifier thatchFlowingTexture, int color) {
-
 
         public Block getSourceBlock() {
             return sourceBlock.get();
@@ -194,13 +119,8 @@ public abstract class ThatchFluid extends FlowingFluid {
             return liquidBlock.get();
         }
 
-        public FlowingFluid getFlowingFluid() {
-            return flowing.get();
+        public ThatchFluid getFluid() {
+            return fluid.get();
         }
-
-        public FlowingFluid getSourceFluid() {
-            return source.get();
-        }
-
     }
 }

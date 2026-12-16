@@ -2,7 +2,6 @@ package lilypuree.decorative_blocks.platform;
 
 import lilypuree.decorative_blocks.Constants;
 import lilypuree.decorative_blocks.entity.DummyEntityForSitting;
-import lilypuree.decorative_blocks.fluid.ForgeThatchFluid;
 import lilypuree.decorative_blocks.fluid.ForgeThatchFluidBlock;
 import lilypuree.decorative_blocks.fluid.ThatchFluid;
 import lilypuree.decorative_blocks.platform.services.IPlatformHelper;
@@ -43,18 +42,16 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public LiquidBlock createThatchFluidBlock(Supplier<ThatchFluid.Source> fluid, BlockBehaviour.Properties properties) {
+    public LiquidBlock createThatchFluidBlock(Supplier<? extends ThatchFluid> fluid, BlockBehaviour.Properties properties) {
         return new ForgeThatchFluidBlock(fluid.get(), properties);
     }
 
     @Override
-    public ThatchFluid.Flowing createThatchFlowingFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-        return new ForgeThatchFluid.Flowing(referenceHolder);
-    }
-
-    @Override
-    public ThatchFluid.Source createThatchStillFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-        return new ForgeThatchFluid.Source(referenceHolder);
+    public ThatchFluid createThatchFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
+        // FluidType is gone since 26.4, NeoForge's fluid settings are part of Fluid.Properties now
+        return new ThatchFluid(referenceHolder, ThatchFluid.defaultProperties()
+                .canPushEntity(false)
+                .canDrown(false));
     }
 
     @Override

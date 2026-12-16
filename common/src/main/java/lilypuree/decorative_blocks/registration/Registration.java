@@ -26,8 +26,7 @@ public class Registration {
     private static final Identifier thatchFlowingTexture = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/thatch_flowing");
 
     public static final ThatchFluid.FluidReferenceHolder referenceHolder;
-    public static final Supplier<ThatchFluid.Flowing> FLOWING_THATCH;
-    public static final Supplier<ThatchFluid.Source> STILL_THATCH;
+    public static final Supplier<ThatchFluid> THATCH_FLUID;
     public static Supplier<LiquidBlock> THATCH_BLOCK;
 
     public static final Supplier<CreativeModeTab> ITEM_GROUP;
@@ -40,11 +39,10 @@ public class Registration {
                 .liquid().replaceable().noCollision().randomTicks().noLootTable()
                 .mapColor(MapColor.COLOR_YELLOW).pushReaction(PushReaction.POPPED).strength(100.0F);
 
-        //using lambdas, not method references which will access the field values of FLOWING_THATCH and STILL_THATCH which are still null.
-        referenceHolder = new ThatchFluid.FluidReferenceHolder(() -> Blocks.HAY_BLOCK, () -> Registration.THATCH_BLOCK.get(), () -> Registration.FLOWING_THATCH.get(), () -> Registration.STILL_THATCH.get(), thatchStillTexture, thatchFlowingTexture, 0xAC8D08);
-        FLOWING_THATCH = Services.PLATFORM.register(BuiltInRegistries.FLUID, "flowing_thatch", () -> Services.PLATFORM.createThatchFlowingFluid(referenceHolder));
-        STILL_THATCH = Services.PLATFORM.register(BuiltInRegistries.FLUID, "thatch", () -> Services.PLATFORM.createThatchStillFluid(referenceHolder));
-        THATCH_BLOCK = Services.PLATFORM.register(BuiltInRegistries.BLOCK, "thatch", () -> Services.PLATFORM.createThatchFluidBlock(Registration.STILL_THATCH, thatchProperties));
+        //using lambdas, not method references which will access the field values of THATCH_BLOCK and THATCH_FLUID which are still null.
+        referenceHolder = new ThatchFluid.FluidReferenceHolder(() -> Blocks.HAY_BLOCK, () -> Registration.THATCH_BLOCK.get(), () -> Registration.THATCH_FLUID.get(), thatchStillTexture, thatchFlowingTexture, 0xAC8D08);
+        THATCH_FLUID = Services.PLATFORM.register(BuiltInRegistries.FLUID, "thatch", () -> Services.PLATFORM.createThatchFluid(referenceHolder));
+        THATCH_BLOCK = Services.PLATFORM.register(BuiltInRegistries.BLOCK, "thatch", () -> Services.PLATFORM.createThatchFluidBlock(Registration.THATCH_FLUID, thatchProperties));
     }
 
     public static Supplier<EntityType<DummyEntityForSitting>> DUMMY_ENTITY_TYPE = Services.PLATFORM.register(BuiltInRegistries.ENTITY_TYPE, "dummy_entity",

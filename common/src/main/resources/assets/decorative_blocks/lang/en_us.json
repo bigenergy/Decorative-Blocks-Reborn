@@ -54,7 +54,7 @@
   "block.decorative_blocks.bonfire": "Bonfire",
   "block.decorative_blocks.soul_bonfire": "Soul Bonfire",
   "block.decorative_blocks.lattice": "Lattice",
-  "fluid_type.decorative_blocks.thatch": "Thatch",
+  "fluid.decorative_blocks.thatch": "Thatch",
   "block.decorative_blocks.thatch": "Thatch",
   "wiki.decorative_blocks.thatch": "Cut open a hay bale with shears.",
   "wiki.decorative_blocks.support.condition1": "§7Sneak right-click in air:",

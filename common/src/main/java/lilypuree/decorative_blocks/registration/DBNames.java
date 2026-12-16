@@ -7,8 +7,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 public class DBNames {
 
-    public static Identifier FLOWING_THATCH = create("flowing_thatch");
-    public static Identifier STILL_THATCH = create("thatch");
+    public static Identifier THATCH = create("thatch");
 
     protected static Identifier create(String name) {
         return Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);

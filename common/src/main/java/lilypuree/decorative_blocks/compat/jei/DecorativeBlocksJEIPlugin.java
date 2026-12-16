@@ -25,7 +25,7 @@ public class DecorativeBlocksJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        addFluidInfo(registration, registration.getJeiHelpers().getPlatformFluidHelper(), Registration.STILL_THATCH.get(),
+        addFluidInfo(registration, registration.getJeiHelpers().getPlatformFluidHelper(), Registration.THATCH_FLUID.get(),
                 Component.translatable("wiki.decorative_blocks.thatch"));
     }
 

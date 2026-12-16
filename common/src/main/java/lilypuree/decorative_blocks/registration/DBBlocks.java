@@ -11,7 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -51,33 +51,33 @@ public class DBBlocks {
 
     static {
         BONFIRE = registerBlock("bonfire", () -> new BonfireBlock(baseProps("bonfire")
-                .sound(SoundType.WOOL).strength(0).mapColor(MapColor.FIRE)
+                .sound(BlockSoundSets.WOOL).strength(0).mapColor(MapColor.FIRE)
                 .pushReaction(PushReaction.POPPED).replaceable().noCollision()
                 .lightLevel(state -> 15).noLootTable()));
         SOUL_BONFIRE = registerBlock("soul_bonfire", () -> new BonfireBlock(baseProps("soul_bonfire")
-                .sound(SoundType.WOOL).strength(0).mapColor(MapColor.COLOR_CYAN)
+                .sound(BlockSoundSets.WOOL).strength(0).mapColor(MapColor.COLOR_CYAN)
                 .pushReaction(PushReaction.POPPED).replaceable().noCollision()
                 .lightLevel(state -> 14).noLootTable()));
         CHANDELIER = registerBlock("chandelier", () -> new ChandelierBlock(baseProps("chandelier")
-                .sound(SoundType.WOOD).strength(0.3f).pushReaction(PushReaction.POPPED)
+                .sound(BlockSoundSets.WOOD).strength(0.3f).pushReaction(PushReaction.POPPED)
                 .replaceable().noCollision().noOcclusion().lightLevel(state -> 15), false));
         SOUL_CHANDELIER = registerBlock("soul_chandelier", () -> new ChandelierBlock(baseProps("soul_chandelier")
-                .sound(SoundType.WOOD).strength(0.3f).pushReaction(PushReaction.POPPED)
+                .sound(BlockSoundSets.WOOD).strength(0.3f).pushReaction(PushReaction.POPPED)
                 .replaceable().noCollision().noOcclusion().lightLevel(state -> 11), true));
         BRAZIER = registerBlock("brazier", () -> new BrazierBlock(baseProps("brazier")
-                .sound(SoundType.METAL).strength(3.0f).mapColor(MapColor.METAL).noOcclusion()
+                .sound(BlockSoundSets.METAL).strength(3.0f).mapColor(MapColor.METAL).noOcclusion()
                 .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0), false));
         SOUL_BRAZIER = registerBlock("soul_brazier", () -> new BrazierBlock(baseProps("soul_brazier")
-                .sound(SoundType.METAL).strength(3.0f).mapColor(MapColor.METAL).noOcclusion()
+                .sound(BlockSoundSets.METAL).strength(3.0f).mapColor(MapColor.METAL).noOcclusion()
                 .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0), true));
         BAR_PANEL = registerBlock("bar_panel", () -> new BarPanelBlock(baseProps("bar_panel")
-                .sound(SoundType.METAL).strength(5.0f).mapColor(MapColor.METAL).noOcclusion()));
+                .sound(BlockSoundSets.METAL).strength(5.0f).mapColor(MapColor.METAL).noOcclusion()));
         LATTICE = registerBlock("lattice", () -> new LatticeBlock(baseProps("lattice")
-                .sound(SoundType.WOOD).strength(1.2f).mapColor(MapColor.WOOD).noOcclusion()));
+                .sound(BlockSoundSets.WOOD).strength(1.2f).mapColor(MapColor.WOOD).noOcclusion()));
         CHAIN = registerBlock("chain", () -> new ChainBlock(baseProps("chain")
-                .mapColor(MapColor.METAL).strength(4.3F).sound(SoundType.METAL).noOcclusion()));
+                .mapColor(MapColor.METAL).strength(4.3F).sound(BlockSoundSets.METAL).noOcclusion()));
         STONE_PILLAR = registerBlock("stone_pillar", () -> new PillarBlock(baseProps("stone_pillar")
-                .sound(SoundType.STONE).strength(1.5F, 6.5F).mapColor(MapColor.STONE)));
+                .sound(BlockSoundSets.STONE).strength(1.5F, 6.5F).mapColor(MapColor.STONE)));
         ROCKY_DIRT = registerBlock("rocky_dirt", () -> new RockyDirtBlock(baseProps("rocky_dirt")));
 
         ImmutableMap.Builder<WoodType, BlockWrapper<BeamBlock>> beams = new ImmutableMap.Builder<>();
@@ -111,7 +111,7 @@ public class DBBlocks {
     public static IWoodenBlock createDecorativeBlock(String name, WoodType wood, MapColor mapColor, WoodDecorativeBlockTypes woodDecorativeBlockType) {
         BlockBehaviour.Properties properties = baseProps(name)
                 .mapColor(mapColor)
-                .sound(wood.soundType())
+                .sound(wood.blockSoundSet())
                 .noOcclusion(); // non-full-cube — must not cull neighbor faces
         if (!VanillaWoodTypes.isNetherWood(wood)) {
             properties.ignitedByLava();

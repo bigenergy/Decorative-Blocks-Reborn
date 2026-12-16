@@ -22,14 +22,10 @@ public interface IPlatformHelper {
 
     DummyEntityForSitting createDummyEntity(EntityType<DummyEntityForSitting> type, Level level);
 
-    LiquidBlock createThatchFluidBlock(Supplier<ThatchFluid.Source> fluid, BlockBehaviour.Properties properties);
+    LiquidBlock createThatchFluidBlock(Supplier<? extends ThatchFluid> fluid, BlockBehaviour.Properties properties);
 
-    default ThatchFluid.Flowing createThatchFlowingFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-        return new ThatchFluid.Flowing(referenceHolder);
-    }
-
-    default ThatchFluid.Source createThatchStillFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
-        return new ThatchFluid.Source(referenceHolder);
+    default ThatchFluid createThatchFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
+        return new ThatchFluid(referenceHolder, ThatchFluid.defaultProperties());
     }
 
     CreativeModeTab.Builder createModTab();

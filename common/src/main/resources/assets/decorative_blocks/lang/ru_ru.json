@@ -54,7 +54,7 @@
   "block.decorative_blocks.bonfire": "Костёр",
   "block.decorative_blocks.soul_bonfire": "Костёр душ",
   "block.decorative_blocks.lattice": "Решётка",
-  "fluid_type.decorative_blocks.thatch": "Солома",
+  "fluid.decorative_blocks.thatch": "Солома",
   "block.decorative_blocks.thatch": "Солома",
   "wiki.decorative_blocks.thatch": "Используйте ножницы на стоге сена",
   "wiki.decorative_blocks.support.condition1": "§Нажмите [ПКМ] крадучись по воздуху,",

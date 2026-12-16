@@ -63,7 +63,7 @@ public class EventHandler {
             LivingEntity entity = event.getEntity();
             BlockPos pos = entity.blockPosition();
             Level world = entity.level();
-            if (world.getFluidState(pos).getType() == Registration.STILL_THATCH) {
+            if (world.getFluidState(pos).getType() == Registration.THATCH_FLUID.get()) {
                 event.setNewDamage(event.getOriginalDamage() * 0.2f);
             }
         }

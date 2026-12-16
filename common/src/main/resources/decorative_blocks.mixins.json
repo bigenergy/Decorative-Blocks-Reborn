@@ -4,6 +4,7 @@
   "package": "lilypuree.decorative_blocks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityFluidInteractionMixin",
     "FireBlockInvoker",
     "ItemAccessor",
     "ItemEntityMixin"

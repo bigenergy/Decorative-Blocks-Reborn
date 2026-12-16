@@ -1,13 +1,13 @@
 package lilypuree.decorative_blocks.blocks;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 public class RockyDirtBlock extends Block {
     public RockyDirtBlock(BlockBehaviour.Properties properties) {
-        super(properties.mapColor(MapColor.DIRT).strength(1.0F, 6.0F).sound(SoundType.GRAVEL));
+        super(properties.mapColor(MapColor.DIRT).strength(1.0F, 6.0F).sound(BlockSoundSets.GRAVEL));
     }
 
 //    @Override

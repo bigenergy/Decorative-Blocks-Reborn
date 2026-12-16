@@ -29,7 +29,7 @@ public class FogRendererMixin {
     }
 
     @Inject(method = "setupFog", at = @At("RETURN"))
-    private void decorative_blocks$thatchFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> cir) {
+    private void decorative_blocks$thatchFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, boolean shouldCreateBossFog, CallbackInfoReturnable<FogData> cir) {
         if (FogHelper.getThatchAtCamera(camera, level) != null) {
             FogHelper.applyFogDistance(camera, renderDistanceInChunks * 16.0F, cir.getReturnValue());
         }

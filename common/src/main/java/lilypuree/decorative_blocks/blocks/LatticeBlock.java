@@ -27,7 +27,7 @@ public class LatticeBlock extends TrapDoorBlock {
     protected static final VoxelShape TOP_AABB = Block.box(0.0D, d1, 0.0D, 16.0D, 16.0D, 16.0D);
 
     public LatticeBlock(Properties properties) {
-        super(BlockSetType.OAK, properties);
+        super(BlockSetType.DEFAULT_WOOD, properties);
     }
 
     @Override
