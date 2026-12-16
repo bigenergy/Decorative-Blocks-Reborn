@@ -1,3 +1,8 @@
+## Minecraft 26.2 Changelog
+
+### 8.0.1
+- Fixed player sitting inside the seat (#7)
+
 ## Minecraft 1.21.1 Changelog
 
 ### 6.0.2
