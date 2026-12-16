@@ -21,7 +21,8 @@ public class DummyEntityForSitting extends Entity {
     }
 
     public void setSeatPos(BlockPos pos) {
-        setPos(pos.getX() + 0.5D, pos.getY() + 0.25D, pos.getZ() + 0.5D);
+        // Since 1.20.5 players hang 0.6 below their vehicle instead of 0.35, so the seat point moved up by 0.25 to keep them on the joist.
+        setPos(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
     }
 
     @Override
