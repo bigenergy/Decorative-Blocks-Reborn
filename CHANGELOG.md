@@ -1,5 +1,8 @@
 ## Minecraft 1.21.1 Changelog
 
+### 6.0.3
+- Fixed player sitting inside the seat (#7)
+
 ### 6.0.2
 - Fixed suppl rope compat-crash
 - Fixed bornfire logic
